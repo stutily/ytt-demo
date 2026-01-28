@@ -112,7 +112,7 @@ render_config() {
 validate_terraform() {
     local dir=$1
     
-    if [ "$SKIP_TF" = true ]; then
+    if [ "$SKIP_TF" = true ] || [ "${SKIP_VALIDATE:-0}" = "1" ]; then
         return 0
     fi
     
@@ -132,7 +132,7 @@ validate_terraform() {
 format_terraform() {
     local dir=$1
     
-    if [ "$SKIP_TF" = true ]; then
+    if [ "$SKIP_TF" = true ] || [ "${SKIP_FORMAT:-0}" = "1" ]; then
         return 0
     fi
     

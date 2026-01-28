@@ -172,8 +172,10 @@ This will:
 ### `terraform.tf`
 - Terraform version constraints
 - Google Cloud provider configuration
-- GCS backend for state storage
+- GCS backend for state storage (bucket name: `{project}-tfstate`)
 - Local variables for project and team
+
+**Note:** The GCS backend bucket (`{project}-tfstate`) must be created before running `terraform init`. You can create it manually or with a bootstrap script.
 
 ### `buckets.tf`
 - `google_storage_bucket` resources
@@ -310,7 +312,7 @@ The schema (`schema.yaml`) defines the structure and defaults for configuration 
 Ensure your environment config (dev.yaml, prod.yaml) includes a `project` field with a non-empty value.
 
 ### "bucket name cannot be empty"
-Check that all bucket entries have a `name` field with a value.
+Check that all bucket entries have a `name` field with a value. The actual error will read: "bucket name must be set for environment configurations".
 
 ### YTT rendering fails with overlay errors
 Ensure overlay annotations are properly formatted:

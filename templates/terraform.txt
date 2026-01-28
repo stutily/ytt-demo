@@ -1,5 +1,4 @@
 (@ load("@ytt:data", "data") @)
-(@ load("@ytt:template", "template") @)
 # Terraform Configuration
 # Team: (@= data.values.team @)
 # Project: (@= data.values.project @)
