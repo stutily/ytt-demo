@@ -1,0 +1,41 @@
+(@ load("@ytt:data", "data") @)
+(@-
+
+# Validation template - ensures required values are set
+# This template produces no output but will fail the render if validation fails
+
+# Helper function for validation
+def validate_not_empty(value, field_name):
+  if value == None or value == "":
+    fail("{} must be set for environment configurations".format(field_name))
+  end
+end
+
+# Validate that project is set (not empty)
+validate_not_empty(data.values.project, "project")
+
+# Validate that team is set (not empty)
+validate_not_empty(data.values.team, "team")
+
+# Validate bucket names are not empty
+for bucket in data.values.buckets:
+  validate_not_empty(bucket.name, "bucket name")
+end
+
+# Validate database names are not empty
+for db in data.values.databases:
+  validate_not_empty(db.name, "database name")
+end
+
+# Validate service account names are not empty
+for sa in data.values.service_accounts:
+  validate_not_empty(sa.name, "service account name")
+end
+
+# Validate IAM bindings have required fields
+for binding in data.values.iam:
+  validate_not_empty(binding.member, "IAM binding member")
+  validate_not_empty(binding.role, "IAM binding role")
+end
+
+-@)

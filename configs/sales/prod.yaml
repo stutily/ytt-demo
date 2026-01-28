@@ -1,0 +1,15 @@
+#@ load("@ytt:overlay", "overlay")
+
+#@data/values
+---
+#! Production environment configuration for the Sales team
+#! Inherits from base.yaml and overrides/adds environment-specific values
+
+#! GCP Project ID - REQUIRED for environment configs
+project: sales-prod
+
+#! Additional buckets for prod environment - appended to base buckets
+#@overlay/match missing_ok=True
+buckets:
+  #@overlay/append
+  - name: example-backups
