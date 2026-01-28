@@ -1,0 +1,38 @@
+#@ load("@ytt:data", "data")
+
+#@data/values-schema
+---
+#! Team name - required for all configs
+team: ""
+
+#! GCP Project ID - required for dev/prod, not for base
+#! Use @schema/nullable to allow null in base.yaml
+#@schema/nullable
+project: ""
+
+#! Cloud Storage buckets
+#@schema/default []
+buckets:
+  #@schema/default-override []
+  - name: ""
+
+#! Cloud SQL databases
+#@schema/default []
+databases:
+  #@schema/default-override []
+  - name: ""
+    engine: "POSTGRES_15"
+    tier: "db-custom-1-3840"
+
+#! Service accounts
+#@schema/default []
+service_accounts:
+  #@schema/default-override []
+  - name: ""
+
+#! IAM bindings
+#@schema/default []
+iam:
+  #@schema/default-override []
+  - member: ""
+    role: ""

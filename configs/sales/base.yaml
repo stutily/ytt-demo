@@ -1,0 +1,30 @@
+#@ load("@ytt:data", "data")
+#@data/values
+---
+#! Base configuration for the Sales team
+#! This file contains shared values that will be merged with environment-specific configs
+
+team: sales
+
+#! Common buckets across all environments
+buckets:
+  - name: example-logs
+  - name: example-data
+
+#! Common databases across all environments
+databases:
+  - name: example-db
+    engine: POSTGRES_15
+    tier: db-custom-1-3840
+
+#! Common service accounts across all environments
+service_accounts:
+  - name: example-app
+  - name: example-ci
+
+#! Common IAM bindings across all environments
+iam:
+  - member: serviceAccount:example-app@${project}.iam.gserviceaccount.com
+    role: roles/storage.admin
+  - member: serviceAccount:example-ci@${project}.iam.gserviceaccount.com
+    role: roles/logging.logWriter
